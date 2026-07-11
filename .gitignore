@@ -1,0 +1,15 @@
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+
+# local working notes, not for the public repo or the distribution
+CONTEXT.md
+EXPLAINER.md
+PUBLISHING.md
+.planning/

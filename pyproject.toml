@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "steercheck"
+version = "0.1.0"
+description = "Experimental-validity harness for activation steering: measured doses, enforced controls, and reliability gates for causal direction experiments."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "aalbayda" }]
+keywords = ["interpretability", "activation-steering", "steering-vectors", "llm", "ai-safety"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+hf = ["torch>=2.0", "transformers>=4.40", "peft>=0.10"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/aalbayda/steercheck"
+Issues = "https://github.com/aalbayda/steercheck/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["steercheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::steercheck.core.SteerCheckWarning"]
+
+[tool.ruff.lint]
+ignore = [
+    "E731",  # compact judge callables are clearer in examples and tests
+    "E741",  # `l` consistently denotes a transformer layer
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_huggingface.py" = ["E402"]  # imports follow pytest.importorskip("torch")
